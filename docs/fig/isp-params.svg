@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg" width="620" height="268" viewBox="0 0 620 268">
+  <style>
+    /* 페이지에 심기면 페이지의 --dg-* 토큰을 따르고,
+       GitHub 에서 단독으로 열면 뒤의 대체값이 적용된다. */
+    .dg text { font-family: -apple-system, "Segoe UI", Arial, "Malgun Gothic", sans-serif;
+               fill: var(--dg-text, #202122); }
+    .dg .bx  { fill: var(--dg-fill, #eaecf0);  stroke: var(--dg-line, #54595d); stroke-width: 1; }
+    .dg .bx2 { fill: var(--dg-fill2, #ffffff); stroke: var(--dg-line, #54595d); stroke-width: 1; }
+    .dg .ln  { stroke: var(--dg-line, #54595d); stroke-width: 1.2; fill: none; }
+    .dg .dash { stroke: var(--dg-line, #54595d); stroke-width: 1; fill: none; stroke-dasharray: 4 3; }
+    .dg .acc { stroke: var(--dg-accent, #3366cc); fill: none; stroke-width: 1.6; }
+    .dg .accf { fill: var(--dg-accent, #3366cc); }
+    .dg .warn { stroke: var(--dg-warn, #d73333); fill: none; stroke-width: 1.6; }
+    .dg .warnf { fill: var(--dg-warn, #d73333); }
+    .dg .okf { fill: var(--dg-ok, #14866d); }
+    .dg .lbl { font-size: 11px; }
+    .dg .lbl-b { font-size: 11px; font-weight: 700; }
+    .dg .lbl-sm { font-size: 9.5px; opacity: .78; }
+    .dg .mono { font-family: ui-monospace, Consolas, "DejaVu Sans Mono", monospace; font-size: 10px; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--dg-line, #54595d)"/>
+    </marker>
+  </defs>
+  <text class="lbl-b" x="6" y="14">(a) ISP 파라미터가 지나는 길</text>
+  <rect class="bx" x="6" y="24" width="128" height="38"/>
+  <text class="lbl-b" x="70" y="40" text-anchor="middle">3A 알고리즘</text>
+  <text class="lbl-sm" x="70" y="54" text-anchor="middle">유저 공간</text>
+  <rect class="bx" x="166" y="24" width="128" height="38"/>
+  <text class="lbl-b" x="230" y="40" text-anchor="middle">파라미터 버퍼</text>
+  <text class="lbl-sm" x="230" y="54" text-anchor="middle">메타데이터 출력 큐</text>
+  <rect class="bx" x="326" y="24" width="128" height="38"/>
+  <text class="lbl-b" x="390" y="40" text-anchor="middle">ISP 드라이버</text>
+  <text class="lbl-sm" x="390" y="54" text-anchor="middle">커널</text>
+  <rect class="bx" x="486" y="24" width="128" height="38"/>
+  <text class="lbl-b" x="550" y="40" text-anchor="middle">ISP 레지스터</text>
+  <text class="lbl-sm" x="550" y="54" text-anchor="middle">하드웨어</text>
+  <path class="ln" d="M134 43 L164 43" marker-end="url(#ar)"/>
+  <path class="ln" d="M294 43 L324 43" marker-end="url(#ar)"/>
+  <path class="ln" d="M454 43 L484 43" marker-end="url(#ar)"/>
+  <text class="mono" x="310" y="18" text-anchor="middle">VIDIOC_QBUF</text>
+  <text class="lbl-b" x="6" y="92">(b) 버퍼의 배치</text>
+  <rect class="bx" x="6" y="102" width="70" height="34"/>
+  <text class="mono" x="41.0" y="118" text-anchor="middle">version</text>
+  <text class="lbl-sm" x="41.0" y="130" text-anchor="middle">u32</text>
+  <rect class="bx" x="76" y="102" width="70" height="34"/>
+  <text class="mono" x="111.0" y="118" text-anchor="middle">data_size</text>
+  <text class="lbl-sm" x="111.0" y="130" text-anchor="middle">u32</text>
+  <rect class="bx2" x="146" y="102" width="50" height="34"/>
+  <text class="mono" x="171.0" y="118" text-anchor="middle">type</text>
+  <text class="lbl-sm" x="171.0" y="130" text-anchor="middle">u16</text>
+  <rect class="bx2" x="196" y="102" width="50" height="34"/>
+  <text class="mono" x="221.0" y="118" text-anchor="middle">flags</text>
+  <text class="lbl-sm" x="221.0" y="130" text-anchor="middle">u16</text>
+  <rect class="bx2" x="246" y="102" width="60" height="34"/>
+  <text class="mono" x="276.0" y="118" text-anchor="middle">size</text>
+  <text class="lbl-sm" x="276.0" y="130" text-anchor="middle">u32</text>
+  <rect class="bx2" x="306" y="102" width="110" height="34"/>
+  <text class="lbl" x="361.0" y="123" text-anchor="middle">블록 데이터</text>
+  <rect class="bx2" x="416" y="102" width="90" height="34"/>
+  <text class="lbl" x="461.0" y="118" text-anchor="middle">블록 헤더</text>
+  <text class="lbl-sm" x="461.0" y="130" text-anchor="middle">8 B</text>
+  <rect class="bx2" x="506" y="102" width="108" height="34"/>
+  <text class="lbl" x="560.0" y="123" text-anchor="middle">블록 데이터 …</text>
+  <path class="ln" d="M6 142 v5 h140 v-5 M146 142 v5 h160 v-5" opacity=".7"/>
+  <text class="lbl-sm" x="76" y="160" text-anchor="middle">버퍼 헤더 8 B</text>
+  <text class="lbl-sm" x="226" y="160" text-anchor="middle">블록 헤더 8 B</text>
+  <text class="lbl-sm" x="361" y="160" text-anchor="middle">size 는 헤더를 포함한 블록 전체</text>
+  <text class="lbl-sm" x="520" y="160" text-anchor="middle">data_size 만큼 반복</text>
+  <text class="lbl-b" x="6" y="190">(c) 드라이버가 하는 일</text>
+  <rect class="bx" x="6" y="200" width="118" height="30"/>
+  <text class="lbl" x="65.0" y="219" text-anchor="middle">① 전체 크기 검사</text>
+  <path class="ln" d="M124 215 L134 215" marker-end="url(#ar)"/>
+  <rect class="bx" x="136" y="200" width="134" height="30"/>
+  <text class="lbl" x="203.0" y="219" text-anchor="middle">② 커널 메모리로 복사</text>
+  <path class="ln" d="M270 215 L280 215" marker-end="url(#ar)"/>
+  <rect class="bx" x="282" y="200" width="160" height="30"/>
+  <text class="lbl" x="362.0" y="219" text-anchor="middle">③ 블록마다 type · size 검증</text>
+  <path class="ln" d="M442 215 L452 215" marker-end="url(#ar)"/>
+  <rect class="bx" x="454" y="200" width="146" height="30"/>
+  <text class="lbl" x="527.0" y="219" text-anchor="middle">④ 블록마다 레지스터 쓰기</text>
+  <text class="lbl-sm" x="6" y="250">② 를 빼면 ③ 에서 검사한 값이 ④ 에서 달라질 수 있다. 버퍼는 유저 공간과 같은 메모리다.</text>
+</svg>

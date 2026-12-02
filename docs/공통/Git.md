@@ -213,6 +213,17 @@ git rev-list --objects --all | \
   훅은 저장소에 자동 공유되지 않는다 — `core.hooksPath` 로 디렉터리를 지정한다.
 - **`git worktree`.** 같은 저장소의 여러 브랜치를 각각 다른 디렉터리에 둔다.
   빌드 산출물이 섞이지 않아 임베디드 작업에 유용하다.
+- **메일로 패치 보내기.** 리눅스 커널은 풀 리퀘스트가 아니라 메일링 리스트로 패치를 받는다.
+  드라이버를 메인라인에 올리려면 이 방식을 쓴다.
+  ```bash
+  git format-patch -1                       # 커밋 하나를 메일 형식 파일로
+  ./scripts/checkpatch.pl --strict 0001-*.patch
+  ./scripts/get_maintainer.pl 0001-*.patch  # 누구에게 보낼지
+  git send-email --dry-run --to=... --cc=... 0001-*.patch
+  ```
+  리뷰 답장도 같은 도구로 보낸다. `--in-reply-to=<Message-ID>` 를 주면 그 메일 밑에 달린다.
+  고쳐서 다시 보낼 때는 `git format-patch -v2` 로 만들고, 무엇이 바뀌었는지를 `---` 아래에 적는다.
+  웹 메일은 줄을 접고 HTML 로 보내서 리스트가 거절하는 경우가 있다.
 - **라이선스와 공개 범위.** 공개 저장소에 올릴 때 무엇이 들어가는지 확인한다.
   벤더 NDA 자료 · 고객 정보 · 취약점 상세가 섞이기 쉽다.
 

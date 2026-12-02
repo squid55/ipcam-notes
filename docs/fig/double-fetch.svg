@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg" width="620" height="262" viewBox="0 0 620 262">
+  <style>
+    /* 페이지에 심기면 페이지의 --dg-* 토큰을 따르고,
+       GitHub 에서 단독으로 열면 뒤의 대체값이 적용된다. */
+    .dg text { font-family: -apple-system, "Segoe UI", Arial, "Malgun Gothic", sans-serif;
+               fill: var(--dg-text, #202122); }
+    .dg .bx  { fill: var(--dg-fill, #eaecf0);  stroke: var(--dg-line, #54595d); stroke-width: 1; }
+    .dg .bx2 { fill: var(--dg-fill2, #ffffff); stroke: var(--dg-line, #54595d); stroke-width: 1; }
+    .dg .ln  { stroke: var(--dg-line, #54595d); stroke-width: 1.2; fill: none; }
+    .dg .dash { stroke: var(--dg-line, #54595d); stroke-width: 1; fill: none; stroke-dasharray: 4 3; }
+    .dg .acc { stroke: var(--dg-accent, #3366cc); fill: none; stroke-width: 1.6; }
+    .dg .accf { fill: var(--dg-accent, #3366cc); }
+    .dg .warn { stroke: var(--dg-warn, #d73333); fill: none; stroke-width: 1.6; }
+    .dg .warnf { fill: var(--dg-warn, #d73333); }
+    .dg .okf { fill: var(--dg-ok, #14866d); }
+    .dg .lbl { font-size: 11px; }
+    .dg .lbl-b { font-size: 11px; font-weight: 700; }
+    .dg .lbl-sm { font-size: 9.5px; opacity: .78; }
+    .dg .mono { font-family: ui-monospace, Consolas, "DejaVu Sans Mono", monospace; font-size: 10px; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--dg-line, #54595d)"/>
+    </marker>
+  </defs>
+  <text class="lbl-b" x="6" y="14">(a) 공유 버퍼를 그 자리에서 검사하고 다시 읽는다</text>
+  <path class="ln" d="M20 76 H606" marker-end="url(#ar)"/>
+  <text class="lbl-sm" x="606" y="92" text-anchor="end">시간</text>
+  <rect class="bx" x="20" y="26" width="176" height="40"/>
+  <text class="lbl-b" x="34" y="42">커널: 검사</text>
+  <text class="mono" x="34" y="58">data_size == 16 ?</text>
+  <path class="ln" d="M108 66 v10"/>
+  <text class="lbl-sm" x="108" y="92" text-anchor="middle">통과</text>
+  <rect class="bx2" x="222" y="26" width="176" height="40"/>
+  <rect x="222" y="26" width="5" height="40" class="warnf"/>
+  <text class="lbl-b" x="236" y="42">유저: 다른 스레드</text>
+  <text class="mono" x="236" y="58">data_size = 4096</text>
+  <path class="ln" d="M310 66 v10"/>
+  <text class="lbl-sm" x="310" y="92" text-anchor="middle">검사한 뒤에 바꾼다</text>
+  <rect class="bx2" x="424" y="26" width="176" height="40"/>
+  <rect x="424" y="26" width="5" height="40" class="warnf"/>
+  <text class="lbl-b" x="438" y="42">커널: 사용</text>
+  <text class="mono" x="438" y="58">while (off &lt; data_size)</text>
+  <path class="ln" d="M512 66 v10"/>
+  <text class="lbl-sm" x="512" y="92" text-anchor="middle">버퍼 끝을 넘어 읽는다</text>
+  <text class="lbl-b" x="6" y="138">(b) 한 번 복사하고 사본만 쓴다</text>
+  <path class="ln" d="M20 200 H606" marker-end="url(#ar)"/>
+  <text class="lbl-sm" x="606" y="216" text-anchor="end">시간</text>
+  <rect class="bx" x="20" y="150" width="176" height="40"/>
+  <text class="lbl-b" x="34" y="166">커널: 복사</text>
+  <text class="mono" x="34" y="182">kmemdup(buf, size)</text>
+  <path class="ln" d="M108 190 v10"/>
+  <text class="lbl-sm" x="108" y="216" text-anchor="middle">이 뒤로 원본은 읽지 않는다</text>
+  <rect class="bx" x="222" y="150" width="176" height="40"/>
+  <text class="lbl-b" x="236" y="166">유저: 다른 스레드</text>
+  <text class="mono" x="236" y="182">data_size = 4096</text>
+  <path class="ln" d="M310 190 v10"/>
+  <text class="lbl-sm" x="310" y="216" text-anchor="middle">원본만 바뀐다</text>
+  <rect class="bx" x="424" y="150" width="176" height="40"/>
+  <rect x="424" y="150" width="5" height="40" class="okf"/>
+  <text class="lbl-b" x="438" y="166">커널: 검사와 사용</text>
+  <text class="mono" x="438" y="182">copy-&gt;data_size</text>
+  <path class="ln" d="M512 190 v10"/>
+  <text class="lbl-sm" x="512" y="216" text-anchor="middle">검사한 값 그대로 쓴다</text>
+  <text class="lbl-sm" x="6" y="250">mmap 이나 DMABUF 로 넘긴 버퍼는 큐에 넣은 뒤에도 유저 공간에서 쓸 수 있다. 검사와 사용 사이가 벌어지면 (a) 가 된다.</text>
+</svg>
